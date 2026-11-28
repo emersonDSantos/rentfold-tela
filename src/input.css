@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Identidade visual do Rentfold — tokens extraídos das telas da Fase 2.
+   Declarados em @theme para virarem classes utilitárias do Tailwind
+   (bg-brand-600, text-ink-soft, border-line, etc.).
+   ------------------------------------------------------------------ */
+@theme {
+  --color-brand-50:  #eaf0f6;
+  --color-brand-100: #dbe6f1;
+  --color-brand-600: #23527c;
+  --color-brand-700: #1b4064;
+
+  --color-canvas:    #f7f8fa;
+  --color-line:      #e3e7ee;
+  --color-ink:       #0f1115;
+  --color-ink-soft:  #5a6271;
+  --color-positive:  #1c6b4c;
+
+  /* Pilha de fontes do sistema: a tela precisa abrir sem internet,
+     então nada de fonte externa. */
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rentfold — Emitir recibo</title>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body class="bg-canvas font-sans text-ink antialiased">
+
+    <!-- ============================ CABEÇALHO ============================ -->
+    <header class="border-b border-line bg-white">
+        <div class="mx-auto flex max-w-6xl items-center gap-4 px-5 py-3 sm:px-8">
+
+            <a href="#" class="rounded-md bg-brand-600 px-2.5 py-1 text-sm font-bold text-white">Rentfold</a>
+
+            <nav aria-label="Navegação principal" class="hidden gap-6 text-sm md:flex">
+                <a href="#" class="text-ink-soft hover:text-brand-600">Painel</a>
+                <a href="#" class="text-ink-soft hover:text-brand-600">Contratos</a>
+                <a href="#" class="text-ink-soft hover:text-brand-600">Recebimentos</a>
+                <a href="#" aria-current="page" class="font-semibold text-ink">Recibos</a>
+            </nav>
+
+            <div class="ml-auto flex items-center gap-2">
+                <span class="hidden text-sm text-ink-soft sm:inline">Emerson S.</span>
+                <span aria-hidden="true"
+                    class="flex size-8 items-center justify-center rounded-full bg-brand-50 text-xs font-semibold text-brand-600">ES</span>
+            </div>
+        </div>
+
+        <!-- No celular o menu vira uma faixa rolável, sem precisar de JavaScript -->
+        <nav aria-label="Navegação principal (mobile)"
+            class="flex gap-5 overflow-x-auto border-t border-line px-5 py-2 text-sm md:hidden">
+            <a href="#" class="whitespace-nowrap text-ink-soft">Painel</a>
+            <a href="#" class="whitespace-nowrap text-ink-soft">Contratos</a>
+            <a href="#" class="whitespace-nowrap text-ink-soft">Recebimentos</a>
+            <a href="#" aria-current="page" class="whitespace-nowrap font-semibold text-ink">Recibos</a>
+        </nav>
+    </header>
+
+    <!-- ============================== CONTEÚDO ============================== -->
+    <main class="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
+
+        <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Emitir recibo</h1>
+        <p class="mt-1 text-sm text-ink-soft">O inquilino recebe o documento por e-mail ou WhatsApp.</p>
+
+        <div class="mt-8 grid gap-6 lg:grid-cols-3 lg:gap-8">
+
+            <!-- ---------------- COLUNA DO FORMULÁRIO ---------------- -->
+            <form class="lg:col-span-2">
+
+                <!-- Referência -->
+                <fieldset>
+                    <legend class="text-xs font-semibold tracking-widest text-ink-soft uppercase">Referência</legend>
+
+                    <div class="mt-3">
+                        <label for="contrato" class="block text-sm text-ink-soft">Contrato</label>
+                        <select id="contrato" name="contrato"
+                            class="mt-1 w-full rounded-md border border-line bg-white px-3 py-2.5 text-sm focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none">
+                            <option>Rua das Acácias, 412 — Casa 2 · Marcos Ribeiro</option>
+                            <option>Av. Brasil, 1180 — Apto 304 · Luciana Prado</option>
+                            <option>Travessa Pinheiro, 55 · Carla Menezes</option>
+                        </select>
+                    </div>
+
+                    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                        <div>
+                            <label for="competencia" class="block text-sm text-ink-soft">Competência</label>
+                            <select id="competencia" name="competencia"
+                                class="mt-1 w-full rounded-md border border-line bg-white px-3 py-2.5 text-sm focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none">
+                                <option>Outubro de 2026</option>
+                                <option>Setembro de 2026</option>
+                                <option>Agosto de 2026</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="pagamento" class="block text-sm text-ink-soft">Data do pagamento</label>
+                            <input id="pagamento" name="pagamento" type="text" value="12/10/2026" inputmode="numeric"
+                                class="mt-1 w-full rounded-md border border-line bg-white px-3 py-2.5 text-sm focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Valores -->
+                <fieldset class="mt-8">
+                    <legend class="text-xs font-semibold tracking-widest text-ink-soft uppercase">Valores</legend>
+
+                    <div class="mt-3 grid gap-4 sm:grid-cols-3">
+                        <div>
+                            <label for="aluguel" class="block text-sm text-ink-soft">Aluguel</label>
+                            <input id="aluguel" name="aluguel" type="text" value="R$ 1.850,00"
+                                class="mt-1 w-full rounded-md border border-line bg-white px-3 py-2.5 text-sm tabular-nums focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="encargos" class="block text-sm text-ink-soft">Encargos</label>
+                            <input id="encargos" name="encargos" type="text" value="R$ 240,00"
+                                class="mt-1 w-full rounded-md border border-line bg-white px-3 py-2.5 text-sm tabular-nums focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="saldo" class="block text-sm text-ink-soft">Saldo em aberto</label>
+                            <input id="saldo" name="saldo" type="text" value="R$ 140,00"
+                                class="mt-1 w-full rounded-md border border-line bg-white px-3 py-2.5 text-sm tabular-nums focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <p class="mt-3 text-xs text-ink-soft">
+                        Aluguel e encargos somam R$ 2.090,00. O saldo em aberto de R$ 140,00 é descontado do
+                        recibo e permanece registrado no contrato.
+                    </p>
+                </fieldset>
+
+                <!-- Formas de envio -->
+                <fieldset class="mt-8">
+                    <legend class="text-xs font-semibold tracking-widest text-ink-soft uppercase">Formas de envio
+                    </legend>
+
+                    <div class="mt-3 grid gap-4 sm:grid-cols-2">
+                        <label
+                            class="flex cursor-pointer items-center gap-3 rounded-md border border-line bg-white px-4 py-3 text-sm has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50 has-[:checked]:font-semibold has-[:checked]:text-brand-600">
+                            <input type="radio" name="envio" value="email" checked
+                                class="size-4 accent-brand-600">
+                            E-mail
+                        </label>
+                        <label
+                            class="flex cursor-pointer items-center gap-3 rounded-md border border-line bg-white px-4 py-3 text-sm has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50 has-[:checked]:font-semibold has-[:checked]:text-brand-600">
+                            <input type="radio" name="envio" value="whatsapp" class="size-4 accent-brand-600">
+                            WhatsApp
+                        </label>
+                    </div>
+                </fieldset>
+            </form>
+
+            <!-- ---------------- COLUNA DA PRÉ-VISUALIZAÇÃO ---------------- -->
+            <aside class="lg:col-span-1">
+
+                <!-- Recibo -->
+                <article class="rounded-lg border border-line bg-white p-5">
+                    <header class="flex items-baseline justify-between border-b border-line pb-3">
+                        <h2 class="text-xs font-semibold tracking-widest text-ink-soft uppercase">Recibo de aluguel</h2>
+                        <p class="text-xs text-ink-soft tabular-nums">Nº 00124</p>
+                    </header>
+
+                    <dl class="mt-4 space-y-4 text-sm">
+                        <div>
+                            <dt class="text-xs tracking-widest text-ink-soft uppercase">Recebi de</dt>
+                            <dd class="mt-0.5 font-semibold">Marcos Ribeiro da Silva</dd>
+                        </div>
+                        <div>
+                            <dt class="text-xs tracking-widest text-ink-soft uppercase">Referente a</dt>
+                            <dd class="mt-0.5 font-semibold">Aluguel de outubro de 2026</dd>
+                        </div>
+                        <div>
+                            <dt class="text-xs tracking-widest text-ink-soft uppercase">Imóvel</dt>
+                            <dd class="mt-0.5 font-semibold">Rua das Acácias, 412 — Casa 2</dd>
+                        </div>
+                    </dl>
+
+                    <div class="mt-5 border-t border-line pt-4">
+                        <p class="text-xs tracking-widest text-ink-soft uppercase">Valor total</p>
+                        <p class="mt-1 text-3xl font-bold text-brand-600 tabular-nums">R$ 1.950,00</p>
+                        <p class="mt-2 text-xs text-ink-soft">São Paulo, 12 de outubro de 2026</p>
+                    </div>
+                </article>
+
+                <!-- Destinatário -->
+                <div class="mt-4 rounded-lg border border-line bg-white p-5">
+                    <p class="text-xs font-semibold tracking-widest text-ink-soft uppercase">Enviar para</p>
+                    <p class="mt-1 text-sm break-all">marcos.ribeiro@email.com</p>
+                </div>
+
+                <!-- Ações -->
+                <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:justify-end">
+                    <button type="button"
+                        class="rounded-md border border-line bg-white px-5 py-2.5 text-sm font-semibold hover:bg-canvas">
+                        Pré-visualizar
+                    </button>
+                    <button type="submit"
+                        class="rounded-md bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
+                        Emitir recibo
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="mx-auto max-w-6xl px-5 pb-10 sm:px-8">
+        <p class="border-t border-line pt-5 text-xs text-ink-soft">
+            Rentfold · Emerson Durães Santos · RM 574424 · 1TDSOS
+        </p>
+    </footer>
+
+</body>
+
+</html>

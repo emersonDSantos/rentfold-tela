@@ -1,0 +1,16 @@
+{
+  "name": "rentfold-tela",
+  "version": "1.0.0",
+  "description": "Tela de emissao de recibo do Rentfold - Fase 04",
+  "main": "index.js",
+  "scripts": {
+    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/styles.css --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
